@@ -23,7 +23,10 @@
             // Opens in its own elevated window: Terminal can't mix elevated and normal tabs.
             "guid": "{4c9108dc-c999-5d16-9702-5d4c235a770e}",
             "name": "PowerShell (Admin)",
-            "commandline": "pwsh.exe -NoLogo",
+            // -NoExit keeps this from matching other pwsh launches: Terminal styles a console it
+            // hosts (a script run from Explorer) after the profile whose commandline is the longest
+            // prefix of it, so plain "pwsh.exe -NoLogo" labelled them "(Admin)" without elevating.
+            "commandline": "pwsh.exe -NoLogo -NoExit",
             "elevate": true,
             // Segoe Fluent Icons' admin shield, and the elevated prompt segment's orange.
             "icon": "",
